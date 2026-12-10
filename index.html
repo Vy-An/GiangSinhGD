@@ -982,7 +982,7 @@
                     <input type="file" id="file-input" multiple accept="image/*">
                 </label>
             </div>
-            <div class="hint-text">Đã tải ảnh kỷ niệm & thiệp chúc. Thêm ảnh nếu cần.</div>
+            <div class="hint-text">Đã tải ảnh kỷ niệm. Thêm ảnh nếu cần.</div>
         </div>
         
         <!-- Nút chuyển đổi chế độ cảm ứng -->
@@ -1053,7 +1053,19 @@
                     './images/photo-2.jpg',
                     './images/photo-3.jpg',
                     './images/photo-4.jpg',
-                    './images/photo-5.jpg'
+                    './images/photo-5.jpg',
+                    './images/photo-6.jpg',
+                    './images/photo-7.jpg',
+                    './images/photo-8.jpg',
+                    './images/photo-9.jpg',
+                    './images/photo-10.jpg',
+                    './images/photo-11.jpg',
+                    './images/photo-12.jpg',
+                    './images/photo-13.jpg',
+                    './images/photo-14.jpg',
+                    './images/photo-15.jpg',
+                    './images/photo-16.jpg',
+                    './images/photo-17.jpg'
                 ],
                 scanCount: 200, // Số lượng ảnh tối đa để quét (nếu bật autoScanLocal)
             }
@@ -1892,200 +1904,6 @@
                 reader.readAsDataURL(f);
             });
         }
-        
-        // ============================================
-        // TẠO 3 THIỆP CHÚC GIÁNG SINH Ý NGHĨA & AN LÀNH
-        // ============================================
-        const CHRISTMAS_CARDS = [
-            {
-                eyebrow: '✦ MERRY CHRISTMAS ✦',
-                title: 'Giáng Sinh An Lành',
-                message: 'Chúc bạn một mùa Noel thật ấm áp, lòng luôn bình yên giữa những ngày đông se lạnh, và mọi điều dịu dàng nhất sẽ ghé thăm.',
-                footer: 'An Lành • Bình Yên • Hạnh Phúc',
-                bgStops: ['#0b1d3a', '#071226', '#030812'],
-                accent: '#f6d379',
-                softAccent: 'rgba(246, 211, 121, 0.28)',
-                icon: '❄'
-            },
-            {
-                eyebrow: '✦ WARM WISHES ✦',
-                title: 'Mùa Đông Ấm Áp',
-                message: 'Mong tiếng chuông Giáng Sinh mang đến thật nhiều nụ cười, sức khỏe dồi dào và những khoảnh khắc ngọt ngào bên người thương yêu.',
-                footer: 'Ấm Áp • Yêu Thương • Trọn Vẹn',
-                bgStops: ['#4a0e1b', '#2b0710', '#140307'],
-                accent: '#ffdf8e',
-                softAccent: 'rgba(255, 223, 142, 0.28)',
-                icon: '★'
-            },
-            {
-                eyebrow: '✦ PEACE & JOY ✦',
-                title: 'Merry Christmas',
-                message: 'Chúc mọi ước nguyện dưới ánh sao đêm nay đều trở thành hiện thực, mở ra một năm mới rực rỡ, hạnh phúc và trọn vẹn bình an.',
-                footer: 'Hy Vọng • Rực Rỡ • Bình An',
-                bgStops: ['#0c2f24', '#061d16', '#020d0a'],
-                accent: '#f5d47a',
-                softAccent: 'rgba(245, 212, 122, 0.28)',
-                icon: '✦'
-            }
-        ];
-
-        function drawWrappedText(ctx, text, centerX, startY, maxWidth, lineHeight) {
-            const words = text.split(' ');
-            const lines = [];
-            let currentLine = '';
-
-            for (const word of words) {
-                const testLine = currentLine ? `${currentLine} ${word}` : word;
-                if (ctx.measureText(testLine).width > maxWidth && currentLine) {
-                    lines.push(currentLine);
-                    currentLine = word;
-                } else {
-                    currentLine = testLine;
-                }
-            }
-            if (currentLine) lines.push(currentLine);
-
-            const totalHeight = (lines.length - 1) * lineHeight;
-            let y = startY - totalHeight / 2;
-            for (const line of lines) {
-                ctx.fillText(line, centerX, y);
-                y += lineHeight;
-            }
-        }
-
-        function createChristmasCardTexture(card) {
-            const canvas = document.createElement('canvas');
-            const w = 1024;
-            const h = 1280;
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-
-            // Nền chuyển sắc lễ hội
-            const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.38, 60, w * 0.5, h * 0.5, h * 0.72);
-            bgGrad.addColorStop(0, card.bgStops[0]);
-            bgGrad.addColorStop(0.55, card.bgStops[1]);
-            bgGrad.addColorStop(1, card.bgStops[2]);
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, w, h);
-
-            // Hiệu ứng bokeh ánh sáng dịu nhẹ
-            for (let i = 0; i < 36; i++) {
-                const bx = ((i * 197) % (w - 120)) + 60;
-                const by = ((i * 263) % (h - 120)) + 60;
-                const br = 8 + (i % 5) * 10;
-                const bokeh = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-                bokeh.addColorStop(0, 'rgba(255, 240, 195, 0.20)');
-                bokeh.addColorStop(1, 'rgba(255, 240, 195, 0)');
-                ctx.fillStyle = bokeh;
-                ctx.beginPath();
-                ctx.arc(bx, by, br, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Bông tuyết trang trí tinh tế
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-            for (let i = 0; i < 45; i++) {
-                const sx = ((i * 131 + 47) % (w - 140)) + 70;
-                const sy = ((i * 179 + 83) % (h - 140)) + 70;
-                const sr = 1.5 + (i % 4) * 1.1;
-                ctx.beginPath();
-                ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Khung viền vàng kim kép
-            ctx.strokeStyle = card.accent;
-            ctx.lineWidth = 5;
-            ctx.strokeRect(48, 48, w - 96, h - 96);
-
-            ctx.strokeStyle = card.softAccent;
-            ctx.lineWidth = 2;
-            ctx.strokeRect(68, 68, w - 136, h - 136);
-
-            // Điểm nhấn 4 góc khung
-            const corners = [
-                [84, 84], [w - 84, 84],
-                [84, h - 84], [w - 84, h - 84]
-            ];
-            ctx.fillStyle = card.accent;
-            ctx.font = '28px Georgia, serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            corners.forEach(([cx, cy]) => ctx.fillText('✦', cx, cy));
-
-            // Biểu tượng ngôi sao / bông tuyết phía trên
-            ctx.save();
-            ctx.shadowColor = card.accent;
-            ctx.shadowBlur = 24;
-            ctx.fillStyle = card.accent;
-            ctx.font = '96px Georgia, serif';
-            ctx.fillText(card.icon, w / 2, 235);
-            ctx.restore();
-
-            // Dòng eyebrow
-            ctx.fillStyle = 'rgba(255, 232, 175, 0.85)';
-            ctx.font = '600 28px "Cinzel", Georgia, serif';
-            ctx.fillText(card.eyebrow, w / 2, 340);
-
-            // Tiêu đề chính
-            ctx.save();
-            ctx.shadowColor = 'rgba(255, 215, 110, 0.35)';
-            ctx.shadowBlur = 12;
-            ctx.fillStyle = card.accent;
-            ctx.font = '700 68px "Noto Serif", Georgia, serif';
-            ctx.fillText(card.title, w / 2, 445);
-            ctx.restore();
-
-            // Đường kẻ phân cách tinh tế
-            ctx.strokeStyle = card.softAccent;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(w * 0.25, 515);
-            ctx.lineTo(w * 0.75, 515);
-            ctx.stroke();
-
-            // Lời chúc tiếng Việt
-            ctx.fillStyle = '#fff9ee';
-            ctx.font = 'italic 400 42px "Noto Serif", Georgia, serif';
-            drawWrappedText(ctx, `“${card.message}”`, w / 2, 740, w - 220, 72);
-
-            // Đường kẻ phân cách dưới
-            ctx.strokeStyle = card.softAccent;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(w * 0.30, 1020);
-            ctx.lineTo(w * 0.70, 1020);
-            ctx.stroke();
-
-            // Dòng kết thiệp
-            ctx.fillStyle = card.accent;
-            ctx.font = '600 30px "Noto Serif", Georgia, serif';
-            ctx.fillText(card.footer, w / 2, 1095);
-
-            const texture = new THREE.CanvasTexture(canvas);
-            texture.colorSpace = THREE.SRGBColorSpace;
-            texture.needsUpdate = true;
-            return texture;
-        }
-
-        function loadChristmasGreetingCards() {
-            const renderCards = () => {
-                CHRISTMAS_CARDS.forEach((card) => {
-                    const texture = createChristmasCardTexture(card);
-                    addPhotoToScene(texture);
-                });
-            };
-
-            if (document.fonts && document.fonts.ready) {
-                Promise.race([
-                    document.fonts.ready,
-                    new Promise((resolve) => setTimeout(resolve, 1200))
-                ]).then(renderCards);
-            } else {
-                renderCards();
-            }
-        }
 
         // ============================================
         // TẢI ẢNH ĐỊNH SẴN - Từ đám mây hoặc thư mục local
@@ -2110,10 +1928,7 @@
                 });
             }
 
-            // Bước 2: Tạo và treo thêm 3 thiệp chúc Giáng Sinh lên cây thông
-            loadChristmasGreetingCards();
-
-            // Bước 3: Nếu bật quét tự động thư mục local (CONFIG.preload.autoScanLocal = true)
+            // Bước 2: Nếu bật quét tự động thư mục local (CONFIG.preload.autoScanLocal = true)
             if (CONFIG.preload.autoScanLocal) {
                 for (let i = 1; i <= CONFIG.preload.scanCount; i++) {
                     const pathJpg = `./images/(${i}).jpg`;
@@ -2450,7 +2265,7 @@
             mainGroup.rotation.y = STATE.rotation.y;
             mainGroup.rotation.x = STATE.rotation.x;
 
-            // Giảm bloom & phơi sáng mượt mà khi xem ảnh/thiệp (FOCUS) để không bị lóe sáng
+            // Giảm bloom & phơi sáng mượt mà khi xem ảnh (FOCUS) để không bị lóe sáng
             const isFocus = STATE.mode === 'FOCUS';
             if (bloomPass) {
                 const targetBloom = isFocus ? 0.0 : 0.5;
